@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="ShopSphereAPI/ShopSphereAPI.csproj" Id="2ad3b0c6-abfe-4eee-b91f-cb1a72236f6f" />
+  <Project Path="ShopSphereBLL/ShopSphereBLL.csproj" Id="4b9a488d-61a2-4300-8a91-f774ff40d978" />
+  <Project Path="ShopSphereDAL/ShopSphereDAL.csproj" Id="b69d4fa7-ccdc-4f0b-9949-e012055f27e7" />
   <Project Path="ShopSphereMVC/ShopSphereMVC.csproj" />
 </Solution>
