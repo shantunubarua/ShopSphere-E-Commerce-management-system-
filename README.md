@@ -2,7 +2,7 @@
 
 ShopSphere is an academic e-commerce, sales, and inventory application built with ASP.NET Core MVC, a REST API, a business layer, and an EF Core data layer. It targets .NET 10 and SQL Server. The storefront follows the supplied visual direction in [`ShopSpharePageDesigns`](ShopSpharePageDesigns/shopsphere_design_system.md).
 
-Catalog, order, payment, and sales amounts use Bangladeshi taka (BDT / ৳). Development startup applies pending database migrations and updates the sample catalog. Existing USD demo amounts are converted once using the Bangladesh Bank reference rate of BDT 124.91 per USD from December 24, 2026.
+Catalog, order, payment, and sales amounts use Bangladeshi taka (BDT / ৳). Development startup applies pending database migrations and updates the sample catalog. 
 
 ## Projects
 
@@ -15,12 +15,12 @@ Catalog, order, payment, and sales amounts use Bangladeshi taka (BDT / ৳). Dev
 
 - .NET SDK 10.0
 - SQL Server or SQL Server LocalDB
-- EF Core packages and the EF command line tool use version `10.0.15`, matching the supplied TicketManagement project.
+- EF Core packages and the EF command line tool use version `10.0.15`, 
 - If the tool is not installed: `dotnet tool install --global dotnet-ef --version 10.0.15`
 
 ## Configure the database
 
-The Development API connection uses the local SQL Server Express `SQLEXPRESS` instance, matching the supplied TicketManagement project. This local instance does not force encryption, so Development uses `Encrypt=False`. The SQL Server installation folder is not used as a connection address. Override the connection with user-secrets if your instance name differs:
+The Development API connection uses the local SQL Server Express `SQLEXPRESS` instance. This local instance does not force encryption, so Development uses `Encrypt=False`. The SQL Server installation folder is not used as a connection address. Override the connection with user-secrets if your instance name differs:
 
 ```powershell
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost\SQLEXPRESS;Database=ShopSphere;Trusted_Connection=True;Encrypt=False;TrustServerCertificate=True;MultipleActiveResultSets=true" --project ShopSphereAPI
