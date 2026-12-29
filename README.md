@@ -1,6 +1,6 @@
 ﻿# ShopSphere
 
-ShopSphere is an academic e-commerce, sales, and inventory application built with ASP.NET Core MVC, a REST API, a business layer, and an EF Core data layer. It targets .NET 10 and SQL Server. The storefront follows the supplied visual direction in [`ShopSpharePageDesigns`](ShopSpharePageDesigns/shopsphere_design_system.md).
+ShopSphere is an academic e-commerce, sales, and inventory application built with ASP.NET Core MVC, a REST API, a business layer, and an EF Core data layer. It targets .NET 10 and SQL Server.
 
 Catalog, order, payment, and sales amounts use Bangladeshi taka (BDT / ৳). Development startup applies pending database migrations and updates the sample catalog. 
 
