@@ -7,20 +7,15 @@ namespace ShopSphereBLL.Service;
 public class SalesService : ISalesService
 {
     private readonly IRepository<Sale> _sales;
-    private readonly IRepository<Payment> _payments;
 
-    public SalesService(IRepository<Sale> sales, IRepository<Payment> payments)
+    public SalesService(IRepository<Sale> sales)
     {
         _sales = sales;
-        _payments = payments;
     }
 
     private IQueryable<Sale> Filter(DateTime? fromUtc, DateTime? toUtc)
     {
-        var sales = _sales.Query()
-            .AsNoTracking()
-            .Where(sale => _payments.Query().Any(payment =>
-                payment.OrderId == sale.OrderId && payment.Status == PaymentStatus.Successful));
+        var sales = _sales.Query().AsNoTracking();
 
         if (fromUtc.HasValue)
         {

@@ -11,7 +11,6 @@ public class AdminDashboardService : IAdminDashboardService
     private readonly IRepository<IdentityUserRole<string>> _userRoles;
     private readonly IRepository<Order> _orders;
     private readonly IRepository<Sale> _sales;
-    private readonly IRepository<Payment> _payments;
     private readonly IRepository<Inventory> _inventory;
 
     public AdminDashboardService(
@@ -19,14 +18,12 @@ public class AdminDashboardService : IAdminDashboardService
         IRepository<IdentityUserRole<string>> userRoles,
         IRepository<Order> orders,
         IRepository<Sale> sales,
-        IRepository<Payment> payments,
         IRepository<Inventory> inventory)
     {
         _roles = roles;
         _userRoles = userRoles;
         _orders = orders;
         _sales = sales;
-        _payments = payments;
         _inventory = inventory;
     }
 
@@ -46,8 +43,6 @@ public class AdminDashboardService : IAdminDashboardService
 
         var orderCount = await _orders.Query().CountAsync(cancellationToken);
         var salesTotal = await _sales.Query()
-            .Where(sale => _payments.Query().Any(payment =>
-                payment.OrderId == sale.OrderId && payment.Status == PaymentStatus.Successful))
             .SumAsync(sale => (decimal?)sale.Amount, cancellationToken) ?? 0m;
         var lowStockProductCount = await _inventory.Query()
             .CountAsync(item => item.AvailableQuantity <= item.ReorderThreshold, cancellationToken);

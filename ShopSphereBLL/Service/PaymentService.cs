@@ -96,15 +96,6 @@ public class PaymentService : IPaymentService
                     await _sales.AddAsync(new Sale { OrderId = payment.OrderId, Amount = payment.Amount }, token);
                 }
             }
-            else if (status == PaymentStatus.Refunded)
-            {
-                var sale = await _sales.Query()
-                    .SingleOrDefaultAsync(item => item.OrderId == payment.OrderId, token);
-                if (sale != null)
-                {
-                    _sales.Delete(sale);
-                }
-            }
 
             payment.Status = status;
             payment.UpdatedUtc = DateTime.UtcNow;

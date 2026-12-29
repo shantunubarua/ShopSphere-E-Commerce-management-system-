@@ -44,7 +44,7 @@ public class CartController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Add(int productId, int quantity = 1, string? returnUrl = null, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Add(int productId, int quantity = 1, CancellationToken cancellationToken = default)
     {
         if (productId <= 0 || quantity is < 1 or > 99) return BadRequest();
         try
@@ -76,8 +76,7 @@ public class CartController : Controller
             _logger.LogWarning(ex, "Unable to add product to cart.");
             TempData["Error"] = "The cart service is unavailable. Try again shortly.";
         }
-        if (Url.IsLocalUrl(returnUrl)) return LocalRedirect(returnUrl);
-        return RedirectToAction("Index", "Products");
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpPost]

@@ -12,7 +12,7 @@ public class OrderService : IOrderService
             { OrderStatus.Pending, new[] { OrderStatus.Confirmed, OrderStatus.Cancelled } },
             { OrderStatus.Confirmed, new[] { OrderStatus.Processing, OrderStatus.Cancelled } },
             { OrderStatus.Processing, new[] { OrderStatus.ReadyForPickup, OrderStatus.OutForDelivery, OrderStatus.Cancelled } },
-            { OrderStatus.ReadyForPickup, new[] { OrderStatus.OutForDelivery, OrderStatus.Delivered, OrderStatus.Cancelled } },
+            { OrderStatus.ReadyForPickup, new[] { OrderStatus.Delivered, OrderStatus.Cancelled } },
             { OrderStatus.OutForDelivery, new[] { OrderStatus.Delivered, OrderStatus.Cancelled } }
         };
 
